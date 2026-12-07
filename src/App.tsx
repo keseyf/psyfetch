@@ -55,7 +55,7 @@ export default function App() {
           <h1 className="glitch m-0 font-poster text-[clamp(3rem,13vw,10rem)] leading-none text-blood">
             PSY.<span className="inline-block translate-y-1 -skew-x-6">F</span>ETCH
           </h1>
-          <p className="m-0 mt-3 text-sm font-bold tracking-[.2em]">VÍDEOS ARRANCADOS DO OUTRO LADO, SEM MARCA D’ÁGUA*</p>
+          <p className="m-0 mt-3 text-sm font-bold tracking-[.2em]">VÍDEOS ARRANCADOS DO SUBMUNDO, SEM MARCA D’ÁGUA*</p>
           <p className="m-0 mt-1 text-xs text-bone/40">*no TikTok. Marcas gravadas no próprio vídeo continuam.</p>
         </div>
         <Downloader />
