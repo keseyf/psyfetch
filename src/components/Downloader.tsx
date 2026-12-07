@@ -117,7 +117,7 @@ export function Downloader() {
         </div>
         <button disabled={blocked || !url || info !== null}
           className="flex items-center justify-center gap-3 bg-blood px-6 py-4 font-poster text-void transition enabled:hover:scale-105 enabled:hover:bg-bone disabled:opacity-40">
-          {left > 0 ? <><FaLock /> {left}s</> : <><FaMagnifyingGlass /> INVESTIGAR</>}
+          {left > 0 ? <><FaLock /> {left}s</> : <><FaMagnifyingGlass /> PROUCURAR</>}
         </button>
       </form>
 
@@ -134,7 +134,7 @@ export function Downloader() {
             )}
           </div>
           <div className="min-w-0">
-            <p className="m-0 font-tape text-xs text-blood">EVIDÊNCIA ENCONTRADA</p>
+            <p className="m-0 font-tape text-xs text-blood">FITA ENCONTRADA</p>
             <h2 className="m-0 mt-1 line-clamp-2 text-lg font-bold break-words">{info.title}</h2>
             <p className="m-0 text-sm text-bone/60">
               {info.author ?? 'autor desconhecido'}
@@ -163,7 +163,7 @@ export function Downloader() {
           cancelar
         </button>
       )}
-      {done && <p role="status" className="animate-rise text-center font-poster text-xl">VOCÊ ESCAPOU. <span className="text-blood">VÍDEO SALVO.</span></p>}
+      {done && <p role="status" className="animate-rise text-center font-poster text-xl">VOCÊ PEGOU A FITA. <span className="text-blood">VÍDEO SALVO NO INVENTARIO.</span></p>}
     </section>
   )
 }

@@ -20,8 +20,8 @@ export function Tutorial({ onClose }: { onClose: () => void }) {
       className="m-auto w-[min(92vw,30rem)] animate-rise border-2 border-blood bg-void p-6 text-bone backdrop:bg-black/85">
       <div className="flex items-start justify-between">
         <div>
-          <p className="m-0 font-tape text-xs text-blood">FITA Nº 01 — ASSISTA ANTES</p>
-          <h2 id="tutorial-title" className="m-0 mt-2 font-poster text-2xl">COMO SOBREVIVER</h2>
+          <p className="m-0 font-tape text-xs text-blood">FITA Nº 01 — LEIA ANTES</p>
+          <h2 id="tutorial-title" className="m-0 mt-2 font-poster text-2xl">COMO USAR</h2>
         </div>
         <button onClick={onClose} aria-label="Fechar" className="p-1 text-xl hover:text-blood"><FaXmark /></button>
       </div>
