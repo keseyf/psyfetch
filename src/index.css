@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #0b0807;
+  --color-void: #070505;
   --color-blood: #ee261b;
   --color-dried: #4a0f0a;
   --color-bone: #ece5e0;
@@ -13,6 +13,10 @@
   --animate-blink: blink 1.2s steps(2, start) infinite;
   --animate-shake: shake .4s ease-in-out;
   --animate-scan: scan 1.8s linear infinite;
+  --animate-drop: drop .65s cubic-bezier(.2,1.4,.4,1) both;
+  --animate-stamp: stamp .45s cubic-bezier(.2,1.2,.4,1) both;
+  @keyframes drop { from { opacity: 0; transform: translateY(-40px) rotate(-8deg) } }
+  @keyframes stamp { from { opacity: 0; scale: 2.5 } }
   @keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px) } }
   @keyframes beam { 50% { opacity: .55; transform: translateX(-50%) scaleX(1.35) } }
   @keyframes blink { to { visibility: hidden } }
@@ -29,7 +33,7 @@ button:disabled { cursor: not-allowed; }
 
 /* granulado de filme */
 .grain {
-  position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .13;
+  position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .065;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain .6s steps(4) infinite;
 }
@@ -38,7 +42,7 @@ button:disabled { cursor: not-allowed; }
 /* lanterna seguindo o cursor */
 .flashlight {
   position: fixed; inset: 0; pointer-events: none;
-  background: radial-gradient(320px at var(--x, 50%) var(--y, 35%), rgb(238 38 27 / .11), transparent 70%);
+  background: radial-gradient(320px at var(--x, 50%) var(--y, 35%), rgb(238 38 27 / .09), transparent 70%);
 }
 
 /* falha ocasional no título */
@@ -50,6 +54,35 @@ button:disabled { cursor: not-allowed; }
   97% { transform: skewX(3deg) }
 }
 
+.vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / .75)); }
+
+.scratch { position: fixed; top: 0; bottom: 0; width: 1px; pointer-events: none; background: rgb(236 229 224 / .08); animation: scratch 9s steps(1) infinite; }
+@keyframes scratch { 20% { transform: translateX(6px); opacity: 0 } 24% { opacity: 1 } 55% { transform: translateX(-14px) } 80% { transform: translateX(3px); opacity: .3 } }
+
+.dust { position: fixed; bottom: -5px; border-radius: 9px; pointer-events: none; background: rgb(238 38 27 / .6); animation: dust linear infinite; }
+@keyframes dust { 10%, 80% { opacity: .8 } from { opacity: 0 } to { transform: translate(40px, -105vh); opacity: 0 } }
+
+/* mira igual à do PSY.FLPI */
+.cross { position: fixed; top: 0; left: 0; z-index: 70; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.cross::before, .cross::after { content: ""; position: absolute; background: var(--color-bone); }
+.cross::before { left: -12px; width: 24px; height: 1px; }
+.cross::after { top: -12px; width: 1px; height: 24px; }
+@media (pointer: fine) {
+  body, button, a, label, li { cursor: none !important; }
+  input[type="text"], input[type="url"], input:not([type]) { cursor: text; }
+  dialog, dialog * { cursor: auto !important; } /* o diálogo fica acima da mira */
+}
+
+/* brilho que atravessa o botão */
+.sweep { position: relative; overflow: hidden; }
+.sweep::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%) skewX(-20deg); background: linear-gradient(90deg, transparent, rgb(255 255 255 / .35), transparent); animation: sweep 3s ease-in-out infinite; }
+@keyframes sweep { 60%, 100% { transform: translateX(120%) skewX(-20deg) } }
+
+/* fita de aviso correndo */
+.marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%) } }
+
 @media (prefers-reduced-motion: reduce) {
+  .dust { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
